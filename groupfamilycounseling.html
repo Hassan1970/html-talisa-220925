@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group/Family Counselling | Mindful Therapy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Your existing CSS */
+        :root {
+            --primary: #4a7c59;
+            --secondary: #8d9f87;
+            --accent: #c5d5c5;
+            --light: #f9f9f9;
+            --dark: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: scroll;
+            height: 85vh;
+            min-height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Text container with better contrast */
+        .hero-content {
+            max-width: 700px;
+            background: rgba(74, 124, 89, 0.85);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .hero .btn {
+            background-color: white;
+            color: var(--primary);
+            font-size: 1.1rem;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero .btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #3a6147;
+            transform: translateY(-2px);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+
+        .section-title h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Page Content */
+        .page-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin: 40px 0;
+        }
+
+        .contact-prompt {
+            background-color: var(--accent);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-prompt h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-prompt p {
+            margin-bottom: 20px;
+        }
+
+        /* Specialty Detail Pages */
+        .specialty-detail {
+            margin-bottom: 30px;
+        }
+
+        .specialty-detail h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .approach {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .approach h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            color: var(--secondary);
+        }
+
+        .back-btn i {
+            margin-right: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Group/Family Counselling Specific Styles */
+        .specialty-detail ul {
+            margin: 15px 0 20px 20px;
+        }
+
+        .specialty-detail li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .specialty-detail li:last-child {
+            margin-bottom: 0;
+        }
+
+        .approach ul {
+            margin: 15px 0 20px 20px;
+        }
+
+        .approach li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .approach li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: -10px;
+        }
+
+        .contact-prompt {
+            background: linear-gradient(135deg, var(--accent) 0%, #d8e4d8 100%);
+            border: 1px solid rgba(74, 124, 89, 0.2);
+        }
+
+        .contact-prompt .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .contact-prompt .btn:hover {
+            background-color: #3a6147;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: var(--light);
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background-color: var(--accent);
+            transform: translateX(-5px);
+        }
+
+        .specialty-detail p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .specialty-detail h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .specialty-detail h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin: 30px 0 20px 0;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .benefit-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .benefit-card h3 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 10px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specialty-detail h1 {
+                font-size: 2rem;
+            }
+            
+            .specialty-detail h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 70vh;
+            }
+            
+            .hero-content {
+                padding: 20px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Mindful Therapy</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="specialties.html">Specialties</a></li>
+                    <li><a href="fees.html">Fees & Insurance</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Group & Family Counselling</h1>
+            <p>Healing relationships and building stronger connections through shared therapeutic experiences</p>
+            <a href="contact.html" class="btn">Schedule a Consultation</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <section class="page-content">
+            <div class="specialty-detail">
+                <h1>Group & Family Counselling</h1>
+                
+                <div class="specialty-detail">
+                    <h2>Strengthening Relationships Through Collective Healing</h2>
+                    <p>Group and family counselling provides a supportive environment where multiple individuals can work together to address shared challenges, improve communication, and strengthen relationships. This approach recognizes that many issues are relational in nature and benefit from addressing them within the context of the group or family system.</p>
+                </div>
+                
+                <div class="approach">
+                    <h3>My Approach to Group & Family Therapy</h3>
+                    <p>I utilize systemic and relational approaches to help groups and families understand their dynamics and create positive change. My methodology includes:</p>
+                    <ul>
+                        <li>Systems Theory to understand family/group interactions</li>
+                        <li>Structural Family Therapy techniques</li>
+                        <li>Narrative Therapy approaches</li>
+                        <li>Communication skills training</li>
+                        <li>Conflict resolution strategies</li>
+                        <li>Boundary setting and maintenance</li>
+                    </ul>
+                </div>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <h3><i class="fas fa-users"></i> Family Counselling</h3>
+                        <p>Work through family conflicts, improve communication patterns, and strengthen bonds between family members. Address issues affecting the entire family system.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <h3><i class="fas fa-handshake"></i> Group Therapy</h3>
+                        <p>Join others facing similar challenges in a supportive group setting. Share experiences, gain perspective, and learn from others' journeys.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <h3><i class="fas fa-child"></i> Parent-Child Sessions</h3>
+                        <p>Improve parent-child relationships, address behavioral concerns, and develop more effective parenting strategies within a therapeutic framework.</p>
+                    </div>
+                </div>
+                
+                <div class="specialty-detail">
+                    <h2>Common Issues Addressed</h2>
+                    <p>Group and family counselling can help with various challenges, including:</p>
+                    <ul>
+                        <li>Family conflict and communication breakdowns</li>
+                        <li>Parenting challenges and blended family issues</li>
+                        <li>Grief and loss affecting the entire family</li>
+                        <li>Mental health concerns impacting family dynamics</li>
+                        <li>Substance abuse and addiction recovery support</li>
+                        <li>Life transitions (divorce, relocation, empty nest)</li>
+                        <li>Chronic illness or disability adjustment</li>
+                        <li>Intergenerational conflict and cultural differences</li>
+                    </ul>
+                </div>
+                
+                <div class="approach">
+                    <h3>What to Expect in Sessions</h3>
+                    <p>Group and family sessions typically involve all participating members. I create a safe, structured environment where each person has the opportunity to share their perspective while learning to listen to others.</p>
+                    <p>We'll work together to identify patterns, improve communication, and develop practical strategies that can be implemented in daily life. Sessions are collaborative, with a focus on creating sustainable change within the relationship system.</p>
+                </div>
+                
+                <div class="contact-prompt">
+                    <h2>Ready to Strengthen Your Relationships?</h2>
+                    <p>If you're interested in group or family counselling, or have questions about whether this approach is right for your situation, I offer a complimentary 15-minute consultation to discuss your needs.</p>
+                    <a href="contact.html" class="btn">Schedule a Consultation</a>
+                </div>
+                
+                <a href="specialties.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to All Specialties
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2023 Mindful Therapy. All rights reserved.</p>
+            <p><a href="privacy.html" style="color: var(--accent);">Privacy Policy</a> | <a href="terms.html" style="color: var(--accent);">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>
